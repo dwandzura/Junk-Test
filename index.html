@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Junk or No</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              junk: {
+                500: "#f97316",
+                700: "#c2410c",
+              },
+              keep: {
+                500: "#22c55e",
+                700: "#15803d",
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <main class="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 px-4 py-10 sm:px-8">
+      <header class="space-y-2 text-center">
+        <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">X.R.O.T. JS Application</p>
+        <h1 class="text-4xl font-extrabold text-slate-900 sm:text-5xl">Junk or No</h1>
+        <p class="mx-auto max-w-2xl text-slate-600">
+          Sort each item into <span class="font-semibold text-junk-700">Junk</span> or
+          <span class="font-semibold text-keep-700">No Junk</span> to keep your digital space clean.
+        </p>
+      </header>
+
+      <section class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+          <h2 class="text-xl font-bold">Current Item</h2>
+          <div class="flex items-center gap-4 text-sm font-medium text-slate-600">
+            <span id="counter">0/0</span>
+            <span>Score: <strong id="score" class="text-slate-900">0</strong></span>
+          </div>
+        </div>
+
+        <article id="card" class="rounded-xl border border-slate-200 bg-slate-50 p-5 transition">
+          <p id="itemType" class="text-xs font-bold uppercase tracking-wide text-slate-500"></p>
+          <p id="itemText" class="mt-2 text-lg font-semibold"></p>
+          <p id="itemHint" class="mt-2 text-sm text-slate-600"></p>
+        </article>
+
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <button
+            id="junkBtn"
+            class="rounded-xl bg-junk-500 px-4 py-3 text-lg font-bold text-white shadow hover:bg-junk-700 focus:outline-none focus:ring-4 focus:ring-orange-200"
+          >
+            Junk
+          </button>
+          <button
+            id="noJunkBtn"
+            class="rounded-xl bg-keep-500 px-4 py-3 text-lg font-bold text-white shadow hover:bg-keep-700 focus:outline-none focus:ring-4 focus:ring-green-200"
+          >
+            No Junk
+          </button>
+        </div>
+
+        <div id="feedback" class="mt-4 min-h-6 text-sm font-semibold"></div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200">
+        <h2 class="text-xl font-bold">Round Summary</h2>
+        <p class="mt-2 text-slate-600">Play through all prompts to see your cleanup stats.</p>
+        <ul id="summary" class="mt-4 list-disc space-y-2 pl-5 text-slate-700"></ul>
+        <button
+          id="restartBtn"
+          class="mt-5 hidden rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white hover:bg-slate-700"
+        >
+          Play Again
+        </button>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
